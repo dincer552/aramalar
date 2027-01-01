@@ -1,0 +1,5 @@
+{
+  "name": "Aramalar",
+  "description": "Arama geçmişini, kişileri ve cihazda tutulan ses kayıtlarını yönetmek için Android uygulaması.",
+  "requestFramePermissions": []
+}

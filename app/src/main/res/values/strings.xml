@@ -1,0 +1,160 @@
+<resources>
+    <string name="app_name">Aramalar</string>
+
+    <!-- Navigation -->
+    <string name="nav_dialpad">Tuş Takımı</string>
+    <string name="nav_recents">Aramalar</string>
+    <string name="nav_recordings">Kayıtlar</string>
+    <string name="nav_contacts">Kişiler</string>
+
+    <!-- Common Actions -->
+    <string name="action_call">Ara</string>
+    <string name="action_call_and_record">Ara &amp; Kaydet</string>
+    <string name="action_record">Kaydet</string>
+    <string name="action_quick_record">Ses Kaydet</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_save_contact">Kişilere Ekle</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_resume">Sürdür</string>
+    <string name="action_stop_and_save">Kaydet ve Bitir</string>
+    <string name="action_open_system_dialer">Telefon Uygulamasını Aç</string>
+    <string name="action_grant_mic">Mikrofon İzni Ver</string>
+    <string name="action_open_app_settings">Uygulama Ayarlarını Aç</string>
+    <string name="action_add_to_system_contacts">Sistem Rehberine Ekle</string>
+    <string name="action_pick_from_contacts">Rehberden Seç</string>
+    <string name="action_new_contact">Yeni Kişi</string>
+    <string name="action_clear_all">Tümünü Temizle</string>
+    <string name="action_clear_search">Aramayı temizle</string>
+    <string name="action_delete_digit">Rakam sil</string>
+    <string name="action_star">Yıldızla</string>
+    <string name="action_unstar">Yıldızı kaldır</string>
+    <string name="action_favorite">Favorilere ekle</string>
+    <string name="action_unfavorite">Favorilerden çıkar</string>
+
+    <!-- Status Badges -->
+    <string name="badge_saved_contact">Kayıtlı</string>
+    <string name="badge_unsaved_number">Kayıtsız</string>
+    <string name="badge_recorded">Ses Kayıtlı</string>
+    <string name="badge_auto_record_all">Kayıtlı &amp; Kayıtsız: Oto Kayıt Açık</string>
+    <string name="badge_auto_record_saved">Yalnızca Kayıtlı Kişiler Oto Kayıt</string>
+    <string name="badge_auto_record_unsaved">Yalnızca Kayıtsız Numaralar Oto Kayıt</string>
+    <string name="badge_auto_record_off">Otomatik Kayıt Kapalı</string>
+
+    <!-- Dialpad -->
+    <string name="dialpad_hint">Numara girin</string>
+    <string name="dialpad_sub_hint">Kayıtlı veya kayıtsız her aramaya ses kaydı açabilirsiniz</string>
+    <string name="dialpad_unsaved_match">Kayıtsız numara — arama kaydedilecek</string>
+    <string name="dialpad_unsaved_no_rec">Kayıtsız numara — otomatik kayıt kapalı</string>
+
+    <!-- Recents -->
+    <string name="recents_title">Aramalar</string>
+    <string name="recents_banner_title">Her Arama Güvende</string>
+    <string name="recents_banner_subtitle">Kayıtlı ve kayıtsız tüm aramalarınız cihazınızda saklanır.</string>
+    <string name="recents_search_hint">Kişi, numara veya not ara…</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_saved">Kayıtlı</string>
+    <string name="filter_unsaved">Kayıtsız</string>
+    <string name="filter_recorded">Ses Kayıtlı</string>
+    <string name="filter_starred">Yıldızlı</string>
+    <string name="empty_recents_title">Henüz arama kaydı yok</string>
+    <string name="empty_recents_subtitle">Tuş takımından bir numara arayabilir veya hızlı ses kaydı başlatabilirsiniz. Kayıtlı ve kayıtsız tüm aramalarınız burada görünür.</string>
+    <string name="empty_filter_title">Eşleşen kayıt bulunamadı</string>
+    <string name="empty_filter_subtitle">Farklı bir filtre seçin veya arama kelimesini değiştirin.</string>
+    <string name="call_type_outgoing">Giden arama</string>
+    <string name="call_type_incoming">Gelen arama</string>
+    <string name="call_type_missed">Cevapsız</string>
+    <string name="stat_total">Toplam</string>
+    <string name="stat_saved">Kayıtlı</string>
+    <string name="stat_unsaved">Kayıtsız</string>
+    <string name="stat_recorded">Ses Kaydı</string>
+
+    <!-- Recordings -->
+    <string name="recordings_title">Ses Kayıtları</string>
+    <string name="recordings_search_hint">Kayıt, numara veya not ara…</string>
+    <string name="recordings_summary_count">%1$d ses kaydı</string>
+    <string name="empty_recordings_title">Henüz ses kaydı yok</string>
+    <string name="empty_recordings_subtitle">Otomatik kayıt açıkken yaptığınız her arama veya hızlı mikrofon kaydı burada dalga formu ve oynatıcıyla saklanır.</string>
+    <string name="player_now_playing">Oynatılıyor</string>
+    <string name="player_paused">Duraklatıldı</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">Kişiler</string>
+    <string name="contacts_search_hint">Kişi veya telefon numarası ara…</string>
+    <string name="section_favorites">Favoriler</string>
+    <string name="section_all_contacts">Tüm Kişiler</string>
+    <string name="empty_contacts_title">Rehberiniz henüz boş</string>
+    <string name="empty_contacts_subtitle">Kişi ekleyerek aramalarınızın otomatik olarak “Kayıtlı” etiketiyle ayrılmasını ve kişiye özel kayıt ayarlarını kullanabilirsiniz.</string>
+    <string name="contact_auto_record_label">Bu kişiyle aramaları otomatik kaydet</string>
+    <string name="dialog_add_contact_title">Yeni Kişi Ekle</string>
+    <string name="dialog_edit_contact_title">Kişiyi Düzenle</string>
+    <string name="label_name">Ad soyad</string>
+    <string name="label_phone">Telefon numarası</string>
+    <string name="label_note">Not (isteğe bağlı)</string>
+
+    <!-- Active Recording Session -->
+    <string name="rec_session_title">Kayıt Oturumu</string>
+    <string name="rec_status_recording">KAYDEDİLİYOR</string>
+    <string name="rec_status_paused">DURAKLATILDI</string>
+    <string name="rec_status_ready">HAZIR</string>
+    <string name="rec_status_permission_needed">MİKROFON İZNİ GEREKLİ</string>
+    <string name="rec_speaker_tip">Telefon görüşmesini kaydederken en net ses için hoparlörü açmanız önerilir.</string>
+    <string name="rec_permission_desc">Görüşme ve ses notlarını cihazınıza kaydetmek için mikrofon erişimi gerekiyor.</string>
+    <string name="rec_permission_denied_desc">Mikrofon izni reddedildi. Ses kaydı alabilmek için uygulama ayarlarından mikrofon iznini etkinleştirebilirsiniz.</string>
+    <string name="rec_note_placeholder">Görüşme notu ekleyin (isteğe bağlı)…</string>
+    <string name="rec_number_placeholder">Numara (boşsa Hızlı Not)</string>
+    <string name="rec_saved_snackbar">Ses kaydı cihazınıza kaydedildi</string>
+    <string name="rec_discard_title">Kayıt iptal edilsin mi?</string>
+    <string name="rec_discard_msg">Devam eden ses kaydı silinecek ve geri alınamayacak.</string>
+    <string name="rec_discard_confirm">Evet, Sil</string>
+    <string name="rec_keep_recording">Kayda Devam Et</string>
+    <string name="rec_quick_memo_title">Hızlı Ses Kaydı</string>
+    <string name="rec_type_label">Arama Yönü</string>
+
+    <!-- Call Detail Sheet -->
+    <string name="detail_no_recording">Bu aramaya ait ses kaydı bulunmuyor.</string>
+    <string name="detail_add_recording">Bu Arama İçin Ses Kaydet</string>
+    <string name="detail_note_label">Görüşme Notu</string>
+    <string name="detail_save_note">Notu Kaydet</string>
+    <string name="detail_delete_title">Kayıt silinsin mi?</string>
+    <string name="detail_delete_msg">Arama kaydı ve varsa bağlı ses dosyası cihazınızdan kalıcı olarak silinecektir.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Kayıt Ayarları</string>
+    <string name="settings_section_auto">Otomatik Kayıt Kuralları</string>
+    <string name="settings_auto_all_title">Tüm Aramaları Kaydet</string>
+    <string name="settings_auto_all_desc">Kayıtlı ve kayıtsız her arama başlatıldığında kayıt oturumunu otomatik aç</string>
+    <string name="settings_auto_saved_title">Kayıtlı Kişileri Kaydet</string>
+    <string name="settings_auto_saved_desc">Uygulama rehberinizde bulunan kişileri ararken kaydı başlat</string>
+    <string name="settings_auto_unsaved_title">Kayıtsız Numaraları Kaydet</string>
+    <string name="settings_auto_unsaved_desc">Rehberde kayıtlı olmayan yabancı numaraları ararken kaydı başlat</string>
+    <string name="settings_section_audio">Ses Kalitesi</string>
+    <string name="settings_quality_standard">Standart (64 kbps · M4A)</string>
+    <string name="settings_quality_standard_desc">Daha az yer kaplar, uzun görüşmeler için ideal</string>
+    <string name="settings_quality_high">Yüksek (128 kbps · M4A)</string>
+    <string name="settings_quality_high_desc">Daha net ve detaylı mikrofon kaydı</string>
+    <string name="settings_section_storage">Depolama ve Gizlilik</string>
+    <string name="settings_storage_label">Toplam Kayıt Alanı</string>
+    <string name="settings_clear_confirm_title">Tüm ses kayıtları silinsin mi?</string>
+    <string name="settings_clear_confirm_msg">Tüm ses dosyaları cihazınızdan kalıcı olarak kaldırılacaktır. Arama geçmişiniz korunur.</string>
+    <string name="settings_privacy_note">Aramalar uygulaması arama geçmişini ve ses kayıtlarını yalnızca cihazınızın özel depolama alanında saklar. Aramalar sistem telefon uygulaması üzerinden güvenli biçimde başlatılır ve ses kaydı mikrofon izniyle yalnızca siz onayladığınızda alınır.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_banner_art">Ses dalgası başlık görseli</string>
+    <string name="cd_empty_art">Arama ve mikrofon illüstrasyonu</string>
+    <string name="cd_recording_indicator">Aktif kayıt göstergesi</string>
+    <string name="cd_waveform_preview">Ses dalga formu önizlemesi</string>
+    <string name="cd_play_recording">Kaydı oynat</string>
+    <string name="cd_pause_recording">Oynatmayı duraklat</string>
+    <string name="cd_contact_avatar">Kişi avatarı</string>
+    <string name="cd_call_number">Numarayı ara</string>
+    <string name="cd_rewind_10">10 saniye geri sar</string>
+    <string name="cd_forward_10">10 saniye ileri sar</string>
+    <string name="cd_more_actions">Diğer işlemler</string>
+</resources>

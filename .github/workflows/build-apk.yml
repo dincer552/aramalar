@@ -1,0 +1,203 @@
+name: Aramalar Android Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: aramalar-release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APK_SIGNING_SERVICE_URL: https://signer.dinceryuksek.com
+  SIGNING_KEY_ID: aramalar
+  PACKAGE_NAME: com.dincer.aramalar
+
+jobs:
+  build:
+    name: Test, sign and publish Aramalar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK 36
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Set version metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "APP_VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))" >> "$GITHUB_ENV"
+          echo "APP_VERSION_NAME=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+
+      - name: Run unit tests
+        run: gradle --no-daemon -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME" testDebugUnitTest
+
+      - name: Build unsigned release APK
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -PcentralSigning=true -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME" assembleRelease
+          mkdir -p dist
+          APK="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unaligned.apk' -print -quit)"
+          test -s "$APK"
+          cp "$APK" dist/aramalar-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging dist/aramalar-unsigned.apk \
+            | grep -F "package: name='$PACKAGE_NAME' versionCode='$APP_VERSION_CODE' versionName='$APP_VERSION_NAME'"
+
+      - name: Upload unsigned PR build
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aramalar-unsigned-pr-${{ github.run_number }}
+          path: dist/aramalar-unsigned.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check signing service
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
+            "${APK_SIGNING_SERVICE_URL%/}/health" | grep -q '"oidc":true'
+
+      - name: Obtain short-lived GitHub OIDC token
+        id: oidc
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          set -euo pipefail
+          RESPONSE="$(curl --fail --silent --show-error \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=socialworst-apk-signer")"
+          TOKEN="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])' <<< "$RESPONSE")"
+          test -n "$TOKEN"
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Bootstrap isolated Aramalar signing profile
+        if: steps.oidc.outcome == 'success'
+        env:
+          SIGNING_OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          HTTP_CODE="$(curl --silent --show-error --max-time 30 \
+            -X POST "${APK_SIGNING_SERVICE_URL%/}/v1/bootstrap" \
+            -H "Authorization: Bearer $SIGNING_OIDC_TOKEN" \
+            --data-urlencode "key_id=$SIGNING_KEY_ID" \
+            --data-urlencode "package_name=$PACKAGE_NAME" \
+            -o "$RUNNER_TEMP/aramalar-bootstrap.json" -w "%{http_code}")"
+          cat "$RUNNER_TEMP/aramalar-bootstrap.json"
+          # 200 = first key created or profile confirmed; 409 = profile already exists.
+          # The following /sign call validates that the existing profile is bound to this package and repository.
+          if [[ "$HTTP_CODE" != "200" && "$HTTP_CODE" != "409" ]]; then
+            echo "::error::Aramalar signing bootstrap failed (HTTP $HTTP_CODE)."
+            exit 1
+          fi
+
+      - name: Sign APK with the Aramalar key
+        if: steps.oidc.outcome == 'success'
+        env:
+          SIGNING_OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          HTTP_CODE="$(curl --silent --show-error --max-time 180 \
+            -X POST "${APK_SIGNING_SERVICE_URL%/}/v1/sign" \
+            -H "Authorization: Bearer $SIGNING_OIDC_TOKEN" \
+            -F "key_id=$SIGNING_KEY_ID" \
+            -F "apk=@dist/aramalar-unsigned.apk;type=application/vnd.android.package-archive" \
+            -o "$RUNNER_TEMP/aramalar-sign-response.bin" -w "%{http_code}")"
+          if [[ "$HTTP_CODE" != "200" ]]; then
+            echo "::error::Aramalar signing failed (HTTP $HTTP_CODE)."
+            cat "$RUNNER_TEMP/aramalar-sign-response.bin"
+            exit 1
+          fi
+          test -s "$RUNNER_TEMP/aramalar-sign-response.bin"
+          mv "$RUNNER_TEMP/aramalar-sign-response.bin" dist/aramalar.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/aramalar.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging dist/aramalar.apk \
+            | grep -F "package: name='$PACKAGE_NAME' versionCode='$APP_VERSION_CODE' versionName='$APP_VERSION_NAME'"
+
+      - name: Verify signing certificate continuity
+        if: steps.oidc.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CURRENT_CERT="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs dist/aramalar.apk \
+            | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr '[:upper:]' '[:lower:]')"
+          test -n "$CURRENT_CERT"
+          PREVIOUS_JSON="$RUNNER_TEMP/aramalar-latest-release.json"
+          PREVIOUS_STATUS="$(curl --silent --show-error -H 'Accept: application/vnd.github+json' \
+            -H 'User-Agent: Aramalar-Android-CI' \
+            https://api.github.com/repos/dincer552/aramalar/releases/latest \
+            -o "$PREVIOUS_JSON" -w '%{http_code}' || true)"
+          PREVIOUS_ASSET="$(python3 - "$PREVIOUS_JSON" "$PREVIOUS_STATUS" <<'PY'
+          import json,sys
+          p,status=sys.argv[1:3]
+          if status != '200': print(''); raise SystemExit(0)
+          try:
+              r=json.load(open(p,encoding='utf-8'))
+              a=next((x for x in r.get('assets',[]) if x.get('name')=='aramalar.apk'),None)
+              print(a.get('browser_download_url','') if a else '')
+          except Exception: print('')
+          PY
+          )"
+          if [[ -n "$PREVIOUS_ASSET" ]]; then
+            curl --fail --silent --show-error --location "$PREVIOUS_ASSET" -o "$RUNNER_TEMP/aramalar-previous.apk"
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$RUNNER_TEMP/aramalar-previous.apk"
+            PREVIOUS_CERT="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$RUNNER_TEMP/aramalar-previous.apk" \
+              | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr '[:upper:]' '[:lower:]')"
+            if [[ "$CURRENT_CERT" != "$PREVIOUS_CERT" ]]; then
+              echo "::error::Aramalar signing certificate changed; refusing to publish an incompatible update."
+              exit 1
+            fi
+          fi
+          echo "Aramalar certificate SHA-256: $CURRENT_CERT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish Aramalar release
+        if: steps.oidc.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION_NAME }}
+          name: Aramalar v${{ env.APP_VERSION_NAME }}
+          target_commitish: main
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            Version-Code: ${{ env.APP_VERSION_CODE }}
+            Package: com.dincer.aramalar
+            Signed by the isolated My App Store Aramalar key via GitHub OIDC.
+          files: dist/aramalar.apk
+          fail_on_unmatched_files: true
+
+      - name: Upload signed APK artifact
+        if: steps.oidc.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aramalar-signed-${{ env.APP_VERSION_NAME }}
+          path: dist/aramalar.apk
+          if-no-files-found: error
+          retention-days: 90
