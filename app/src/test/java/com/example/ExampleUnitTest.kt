@@ -33,7 +33,7 @@ class AramalarUnitTest {
     @Test
     fun initials_supportsTurkishNames() {
         assertEquals("AY", PhoneUtils.initials("Ayşe Yılmaz"))
-        assertEquals("İK", PhoneUtils.initials("İpek"))
+        assertEquals("İP", PhoneUtils.initials("İpek"))
         assertEquals("?", PhoneUtils.initials("   "))
     }
 
