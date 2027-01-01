@@ -323,7 +323,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "Sesli Arama, varsayılan arama uygulaması olarak ayarlandığında gelen/giden tüm aramaları doğrudan uygulama içinden yönetir, sistem arama geçmişini eşitler ve arka plan servisi ile kayıtlı veya kayıtsız tüm aramaları cihazınızın özel depolama alanına kaydeder. Üretici kısıtlaması olan cihazlarda en net ses için hoparlör önerilir.",
+                            text = "Aramalar, varsayılan arama uygulaması olarak ayarlandığında gelen ve giden aramaları uygulama içinden yönetir, sistem arama geçmişini eşitler ve desteklenen cihazlarda kayıtları cihazınızın özel depolama alanında saklar. Üretici ve Android sürümü kısıtlamaları nedeniyle telefon görüşmesi ses kaydı her cihazda desteklenmeyebilir; en iyi sonuç için hoparlör önerilir.",
                             style = MaterialTheme.typography.bodySmall.copy(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

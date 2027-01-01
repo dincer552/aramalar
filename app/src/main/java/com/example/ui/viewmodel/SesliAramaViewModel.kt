@@ -734,7 +734,7 @@ class SesliAramaViewModel(application: Application) : AndroidViewModel(applicati
         return Intent(Intent.ACTION_SEND).apply {
             type = "audio/mp4"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "Sesli Arama Kaydı")
+            putExtra(Intent.EXTRA_SUBJECT, "Aramalar Ses Kaydı")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }
